@@ -69,6 +69,8 @@ Crux comes without a model or a key. You connect your own, and you can switch at
 | Anthropic, OpenAI or Google | Your own API key. The provider bills you directly | `/keys save anthropic`, `/keys save openai` or `/keys save google` |
 | Your own model | A server that you run, reachable over HTTPS | A `.crux/models.json` file in the project, then `/keys save team_machine` |
 
+**One model, or one for each role.** By default one model does everything. With `/model roles` you can instead choose a model for planning, implementing and, if you like, reviewing. The planning model answers questions; for a small change it hands over without a plan, and for bigger work it shows you a plan and waits for you. Only the implementing model changes files and runs commands. The reviewing model reports findings, and the implementing model fixes the important ones. They work one after the other. Roles mean more model calls for each change, so they cost more.
+
 ### Your own model
 
 The server must offer the OpenAI chat format at `<address>/v1/chat/completions`, support tool calls and accept an access key. Describe it in `.crux/models.json`:
@@ -151,11 +153,11 @@ Crux is closed source, so you can't run our tests. Here is what we ran, what it 
 
 ### Our tests
 
-Run on 23 December 2026 against the source code: **4,211 passed, none failed unexpectedly, 13 known gaps.** The gaps are private keys written in unusual layouts that Crux doesn't yet recognise and hide.
+Run on 24 December 2026 against the source code: **4,764 passed, none failed unexpectedly, 13 known gaps.** The gaps are private keys written in unusual layouts that Crux doesn't yet recognise and hide.
 
 | Claim | How it is tested | Tests |
 |---|---|---|
-| Only permitted actions run | Safety rules against ordinary, disguised and unknown actions | 821 |
+| Only permitted actions run | Safety rules against ordinary, disguised and unknown actions | 827 |
 | Secrets stay hidden | Keys in many formats and layouts | 394, of which 13 are the known gaps |
 | Commands stay in the sandbox | Real commands in the real macOS sandbox | 316 |
 | Edits can be undone, and survive a crash | Crashes at different points of a write, and conflicts with your own edits | 84 |
@@ -215,6 +217,7 @@ Start Crux with `crux [folder]`, or continue an earlier session with `crux --res
 | Command | Purpose |
 |---|---|
 | `/model [connection:model]` | List models or switch |
+| `/model roles [on \| off]` | Set up a model for each role, or turn roles on or off |
 | `/embedding [connection:model \| off]` | Choose how the project index is built |
 | `/auto [on \| off]` | Show or change auto mode |
 | `/undo [last \| request_id [path]]` | Take back file changes |
@@ -248,7 +251,7 @@ There is no Crux server, no account and no usage tracking.
 
 - Apple silicon Macs only. A Mac app is planned.
 - Files over 10 MB are not read or edited, and images are not supported.
-- No MCP connections, parallel agents or editor extension.
+- No MCP connections or editor extension, and no parallel agents: Crux never runs two models on a request at the same time.
 - Undo covers Crux's file edits. It can't take back what a command did.
 - The sandbox and approvals lower the risk; they can't remove it. Read what you approve.
 
