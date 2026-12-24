@@ -10,4 +10,4 @@ Include:
 
 Leave out API keys, passwords and private code.
 
-Only the newest version gets fixes. Crux is a beta, and there is no promised time to answer.
+Only the newest version gets fixes. There is no promised time to answer.

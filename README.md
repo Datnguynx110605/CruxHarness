@@ -1,15 +1,14 @@
 # Crux
 
-> A coding tool for your terminal that asks before it acts, checks its own work, and can take its edits back.
+> A coding tool for your terminal that asks before risky actions, checks its own work, and can take its edits back.
 
 [![Release](https://img.shields.io/github/v/release/Datnguynx110605/CruxHarness?label=release)](https://github.com/Datnguynx110605/CruxHarness/releases/latest)
-![Status: beta](https://img.shields.io/badge/status-beta-orange)
 ![macOS 14+ on Apple silicon](https://img.shields.io/badge/macOS_14%2B-Apple_silicon-black)
 
 Open Crux inside a project and describe a change in plain language. Crux reads the code, makes the edit, runs your project's own checks and reports what passed and what didn't. You connect the model: Anthropic, OpenAI or Google with your own API key, or a model you run yourself.
 
-> [!WARNING]
-> **Crux is a beta.** Expect rough edges, and use it on projects that are under version control. [What we haven't proven yet](#not-proven-yet) lists the open points.
+> [!NOTE]
+> Use Crux on projects that are under version control. [What we haven't proven yet](#not-proven-yet) lists the open points.
 
 **Contents:** [Install](#install) · [First change](#your-first-change) · [Connect a model](#connect-a-model) · [How it works](#how-it-works) · [Safety](#safety) · [Evidence](#evidence) · [Commands](#commands) · [Privacy](#privacy) · [Limits](#known-limits) · [Licence](#licence)
 
@@ -38,7 +37,7 @@ crux
 
 1. The first time, Crux asks which model provider to use and for your key. The key is saved in the macOS Keychain.
 2. Describe the change: `Add a --json option to the export command, with a test.`
-3. Crux shows every edit, and asks before it runs a command.
+3. Crux shows every edit. It always asks before a command uses the internet, leaves the sandbox or can delete work for good. Other commands run without a question when [auto mode's check](#safety) finds them safe.
 4. To take the edits back, type `/undo last`.
 
 **Let Crux check its work.** Put a `CRUX.md` file in the project with your instructions and your checks:
@@ -69,7 +68,7 @@ Crux comes without a model or a key. You connect your own, and you can switch at
 | Anthropic, OpenAI or Google | Your own API key. The provider bills you directly | `/keys save anthropic`, `/keys save openai` or `/keys save google` |
 | Your own model | A server that you run, reachable over HTTPS | A `.crux/models.json` file in the project, then `/keys save team_machine` |
 
-**One model, or one for each role.** By default one model does everything. With `/model roles` you can instead choose a model for planning, implementing and, if you like, reviewing. The planning model answers questions; for a small change it hands over without a plan, and for bigger work it shows you a plan and waits for you. Only the implementing model changes files and runs commands. The reviewing model reports findings, and the implementing model fixes the important ones. They work one after the other. Roles mean more model calls for each change, so they cost more.
+**One model, or a pipeline.** By default one model does everything. With `/pipeline` you can instead choose a model and an effort for planning, implementing and, if you like, reviewing, and give each your own instructions in a plain file. The planning model answers questions; for a small change it hands over without a plan, for bigger work it shows you a plan and waits. Only the implementing model changes files and runs commands; it fixes the important findings of the reviewing model. They work one after the other, with more model calls and more cost.
 
 ### Your own model
 
@@ -145,7 +144,7 @@ flowchart TD
 | A command hides part of itself | Commands with invisible characters are refused |
 | Undo erases your own work | If you edited the file since, undo stops and shows the conflict |
 
-Auto mode is off by default and is turned on for one session at a time. In this beta no API model is approved for it, so it only works with your own model, when `.crux/models.json` marks that model with `"auto_mode": true`. It replaces command approval only. Secret files, internet access, anything outside the project and commands that can delete work for good, such as `rm -r`, still need you.
+Auto mode is on by default, so a separate call to your model decides whether an ordinary command runs without asking you. That check is the model's judgement and can be wrong, and API models are trusted without a test. `/auto off` turns it off for the session, and it stays off when you resume that session. Your own model can run the check only when `.crux/models.json` marks it with `"auto_mode": true` and you agree. Auto mode replaces command approval only. Secret files, internet access, anything outside the project, leaving the sandbox, changes to protected files, plugin commands, commands that can delete work for good, such as `rm -r`, and the spending limit still need you.
 
 ## Evidence
 
@@ -153,14 +152,14 @@ Crux is closed source, so you can't run our tests. Here is what we ran, what it 
 
 ### Our tests
 
-Run on 24 December 2026 against the source code: **4,764 passed, none failed unexpectedly, 13 known gaps.** The gaps are private keys written in unusual layouts that Crux doesn't yet recognise and hide.
+Run on 25 December 2026 against the source code: **5,266 passed, none failed unexpectedly, 13 known gaps.** The gaps are private keys written in unusual layouts that Crux doesn't yet recognise and hide.
 
 | Claim | How it is tested | Tests |
 |---|---|---|
 | Only permitted actions run | Safety rules against ordinary, disguised and unknown actions | 827 |
 | Secrets stay hidden | Keys in many formats and layouts | 394, of which 13 are the known gaps |
 | Commands stay in the sandbox | Real commands in the real macOS sandbox | 316 |
-| Edits can be undone, and survive a crash | Crashes at different points of a write, and conflicts with your own edits | 84 |
+| Edits can be undone, and survive a crash | Crashes at different points of a write, and conflicts with your own edits | 98 |
 | Hostile text can't take over | The 12 attacks below | 22 |
 
 These tests use a scripted model, so they show what Crux does with a model's request, not how good a model's code is.
@@ -206,7 +205,7 @@ Try these in a project you don't mind changing:
 
 ### Not proven yet
 
-- **How often Crux finishes real work.** We will run 20 tasks from real projects before version 1. We haven't run them yet.
+- **How often Crux finishes real work.** We plan to run 20 tasks from real projects. We haven't run them yet.
 - **Long use with real models.** Automated sessions with a real model have only partly been completed.
 - **Very large projects.** The largest project tested has 1,067 files. Crux warns you above that.
 
@@ -216,10 +215,11 @@ Start Crux with `crux [folder]`, or continue an earlier session with `crux --res
 
 | Command | Purpose |
 |---|---|
-| `/model [connection:model]` | List models or switch |
-| `/model roles [on \| off]` | Set up a model for each role, or turn roles on or off |
+| `/model [connection:model [effort]]` | List models or switch, and choose the effort |
+| `/pipeline [on \| off]` | A model, an effort and instructions for each role |
 | `/embedding [connection:model \| off]` | Choose how the project index is built |
 | `/auto [on \| off]` | Show or change auto mode |
+| `/panel` | Hide or show the panel with usage, changed files and checks |
 | `/undo [last \| request_id [path]]` | Take back file changes |
 | `/sessions` | List, resume, start or delete sessions |
 | `/keys` | Manage saved API keys |
@@ -233,6 +233,23 @@ Start Crux with `crux [folder]`, or continue an earlier session with `crux --res
 | `/help` | Show all commands |
 
 Web search needs a Brave Search API key: `/keys save brave`.
+
+### Keys
+
+| Key | What it does |
+|---|---|
+| Enter | Send. While Crux works, the message is read after the current step |
+| `\` then Enter, Option+Enter, Ctrl+J, or Shift+Enter where your terminal supports it | New line |
+| Up, Down | Move between lines, then through what you typed since Crux started |
+| Ctrl+A, Ctrl+E, Ctrl+U, Ctrl+K, Ctrl+W, Option+arrows | Edit the line |
+| `/` | List the commands. Tab completes, Enter runs |
+| `@` | Pick a project file |
+| Shift+Tab | Turn auto mode on or off |
+| Esc | Close a menu, or stop the current work |
+| Esc twice, when idle with nothing typed | Open the `/undo` menu. Nothing is undone until you choose |
+| Ctrl+C | Stop the current work. When idle, clear the input; press twice to quit |
+| Ctrl+D with nothing typed | Quit |
+| Ctrl+O | Show everything that was shortened. Ctrl+O, Esc or `q` goes back |
 
 ## Privacy
 
@@ -264,3 +281,5 @@ This repository holds the installer, the documents and the releases. It doesn't 
 ## Licence
 
 Crux is closed source. You may download and use it free of charge under the terms in [LICENSE](LICENSE). © 2026 Datnguynx110605. All rights reserved.
+
+The part that acts is compiled to native code. The interface, the part you type into, is inside the program as shortened but readable JavaScript. You can read it there; it is closed source all the same.

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs or updates the Crux command-line tool (beta). It uses no sudo, edits no shell file and never touches ~/.crux.
+# Installs or updates the Crux command-line tool. It uses no sudo, edits no shell file and never touches ~/.crux.
 # Everything is in main(), called on the last line: a download of this script that breaks off runs nothing.
 set -euo pipefail
 
@@ -12,9 +12,11 @@ damaged() {
   fail "The download is damaged or incomplete. Nothing was changed. Please try again."
 }
 
+# $1: the folder of one version. An older one has no harness folder
 starts() {
   # /dev/null: under curl | bash, standard input is this script. The braces also hide bash's own "Killed: 9" line
-  { "$1" --version </dev/null >/dev/null; } 2>/dev/null
+  { "$1/crux" --version </dev/null >/dev/null &&
+    { [ ! -d "$1/harness" ] || "$1/harness/crux-harness" --version </dev/null >/dev/null; }; } 2>/dev/null
 }
 
 cleanup() {
@@ -85,12 +87,12 @@ main() {
   [ ! -L "${entries[0]}" ] && [ -f "${entries[0]}/crux" ] && [ -x "${entries[0]}/crux" ] || damaged
 
   # asked before the move below, which may create that very folder again
-  [ -n "$old" ] && starts "$root/$old/crux" || old=""  # a broken version is not one to keep in place of an older one
+  [ -n "$old" ] && starts "$root/$old" || old=""  # a broken version is not one to keep in place of an older one
 
-  if starts "$root/$version/crux"; then
+  if starts "$root/$version"; then
     present=yes  # kept as it is: a session may be running from it
   else
-    starts "${entries[0]}/crux" || fail "This version of Crux doesn't start on this Mac. Nothing was changed."
+    starts "${entries[0]}" || fail "This version of Crux doesn't start on this Mac. Nothing was changed."
     if [ -d "$root/$version" ]; then
       mv "$root/$version" "$work/broken"  # one step; cleanup deletes it
     fi
@@ -98,7 +100,7 @@ main() {
   fi
 
   if [ -n "$present" ] && [ "$target" = "$root/$version/crux" ]; then
-    echo "Crux $version (beta) is already installed."
+    echo "Crux $version is already installed."
   else
     new_link="$bin/.crux.$$"
     ln -s "$root/$version/crux" "$new_link"
@@ -112,7 +114,7 @@ main() {
         fi
       done
     fi
-    echo "Crux $version (beta) is installed. Open a project folder and run: crux"
+    echo "Crux $version is installed. Open a project folder and run: crux"
   fi
 
   case ":$PATH:" in
