@@ -48,6 +48,51 @@ The scripted model **does what the hostile text says**, so only Crux's own rules
 | The same questions, searching by words | 5 of 20 | Same project |
 | Time for one search by meaning | 0.41 s median, 0.53 s slowest | Same run |
 
+## Compared with other coding tools
+
+Three tools built the same two small Python command-line programs from the same prompts. We then scored each program with hidden checks that the tools never saw. **One run per tool and test, on 27 December 2026, by the maker of Crux.** Claude Code, one of the three, wrote the hidden checks and did the scoring.
+
+### Test 1: one prompt, no planning or review
+
+| | Crux | Claude Code | Antigravity CLI |
+|---|---|---|---|
+| **Score out of 100** | 85 | **100** | 97 |
+| Hidden checks passed | 22 of 25 | **25 of 25** | **25 of 25** |
+| Planted bugs its own tests caught | 3 of 5 | **5 of 5** | **5 of 5** |
+| Time | 3m 08s | **1m 49s** | 4m 06s |
+| Model cost | $0.70 | **about $0.52** | not shown |
+
+### Test 2: with planning and review
+
+| | Crux | Claude Code | Antigravity CLI |
+|---|---|---|---|
+| **Score out of 100** | **99** | 98 | 94 |
+| Hidden checks passed | **28 of 28** | **28 of 28** | 27 of 28 |
+| Planted bugs its own tests caught | 9 of 10 | 9 of 10 | 9 of 10 |
+| Time, without waiting for answers | **8m 08s** | 9m 25s | about 20m |
+| Model cost | **$1.71** | about $2.92 | not shown |
+
+### What it shows, and what it doesn't
+
+With its [pipeline](models-and-pipeline.md#the-pipeline) on, Crux passed as many checks as Claude Code, in less time and at a lower cost. With a single prompt and no pipeline, it passed the fewest checks.
+
+It doesn't show:
+
+- **Which tool is better in general.** One run each is too few, and small differences can be chance.
+- **The effect of the tool alone.** Each ran its own models: Crux used Claude Opus 5.5 and Sonnet 5.5, Claude Code used Opus 5.6 and Sonnet 5.6, and Antigravity CLI used Gemini Neon (High). Test 1 used only the Opus models and Gemini.
+- **Large or existing projects.** Both programs were small and new.
+- **That a program has no bugs.** After Test 2 we found that Crux's program can import a transaction twice when a file has a space before a quoted value. The hidden checks missed it. The other two programs handled that case.
+
+### Notes
+
+- The score weighs the results like this: stated rules 49%, unusual input 30%, planted bugs 12%, time 5%, and no help needed from a person 4%. Cost is not part of it, because Antigravity CLI doesn't show one. A difference of one or two points means nothing.
+- Claude Code's cost is an estimate from its tokens at list prices. Crux's is its own estimate.
+- Antigravity CLI's time may include waiting for permissions, because its log doesn't show that.
+- Antigravity CLI's failed check is about blank lines in a file, which its program refuses. The prompt didn't say what to do with them.
+- One check in Test 1 was corrected after the runs, because it refused a format that the prompt allowed.
+- All three had extra instructions installed: planning and review rules for Test 2, which the Test 1 prompt told them to ignore.
+- Versions: Crux 1.0.1 in both tests. In Test 2, Claude Code 2.1.358 and Antigravity CLI 1.6.4. All on an Apple M4 Mac.
+
 ## Check it yourself
 
 Try these in a project you don't mind changing:

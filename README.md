@@ -121,6 +121,8 @@ flowchart LR
 
 On 26 December 2026: **5,454 tests passed, none failed, 13 known gaps** (unusual private-key layouts that Crux doesn't yet hide). In 14 scripted attacks the model obeys the hostile text, so only Crux's own rules can stop it.
 
+In a small comparison on 27 December 2026, three tools built the same two programs, once each. Out of 100, with planning and review: **Crux 99, Claude Code 98, Antigravity CLI 94**. With a single prompt: Crux 85, Claude Code 100, Antigravity CLI 97. Each used its own models, and one run each is too few to name a winner. [See the comparison and its limits](docs/evidence.md#compared-with-other-coding-tools).
+
 Not proven yet: how often Crux finishes real work, long use with real models, and very large projects. [See the evidence](docs/evidence.md).
 
 ## Guides
