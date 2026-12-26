@@ -52,6 +52,21 @@ The scripted model **does what the hostile text says**, so only Crux's own rules
 
 Three tools built the same two small Python command-line programs from the same prompts. We then scored each program with hidden checks that the tools never saw. **One run per tool and test, on 27 December 2026, by the maker of Crux.** Claude Code, one of the three, wrote the hidden checks and did the scoring.
 
+```mermaid
+flowchart LR
+    P[Same prompt] --> A[Crux]
+    P --> B[Claude Code]
+    P --> C[Antigravity CLI]
+    A & B & C --> H["Hidden checks on the program"]
+    A & B & C --> T["Planted bugs: do its own tests notice?"]
+    A & B & C --> M[Time and help needed]
+    H & T & M --> S[Score out of 100]
+```
+
+<img src="../images/benchmark-score.svg" width="100%" alt="Score out of 100. With planning and review: Crux 99, Claude Code 98, Antigravity CLI 94. With one prompt only: Crux 85, Claude Code 100, Antigravity CLI 97.">
+
+<img src="../images/benchmark-time-cost.svg" width="100%" alt="Time and model cost, less is better. With planning and review: Crux 8m 08s and $1.71, Claude Code 9m 25s and about $2.92, Antigravity CLI about 20m and no cost shown. With one prompt only: Crux 3m 08s and $0.70, Claude Code 1m 49s and about $0.52, Antigravity CLI 4m 06s and no cost shown.">
+
 ### Test 1: one prompt, no planning or review
 
 | | Crux | Claude Code | Antigravity CLI |
