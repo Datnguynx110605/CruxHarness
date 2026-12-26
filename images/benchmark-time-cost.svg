@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 596" width="1280" height="596" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+  <title>Time and model cost, less is better. With planning and review: Crux 8m 08s and $1.71, Claude Code 9m 25s and about $2.92, Antigravity CLI about 20m and no cost shown. With one prompt only: Crux 3m 08s and $0.70, Claude Code 1m 49s and about $0.52, Antigravity CLI 4m 06s and no cost shown.</title>
+  <rect width="1280" height="596" rx="24" fill="#0A1B30"/>
+  <text x="48" y="62" font-size="32" fill="#DEF0FE" font-weight="700" text-anchor="start">Time and model cost</text>
+  <text x="48" y="98" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="start">Less is better. The two charts in each row share one scale.</text>
+  <text x="48" y="154" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">Time, with planning and review</text>
+  <text x="222" y="203.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="end">Crux</text>
+  <path d="M238 180h101.7a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-101.7z" fill="#338ced"/>
+  <text x="355.7" y="203.0" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">8m 08s</text>
+  <text x="222" y="255.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="end">Claude Code</text>
+  <path d="M238 232h118.4a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-118.4z" fill="#e76624"/>
+  <text x="372.4" y="255.0" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">9m 25s</text>
+  <text x="222" y="307.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="end">Antigravity CLI</text>
+  <path d="M238 284h256.0a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-256.0z" fill="#00a888"/>
+  <text x="510.0" y="307.0" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">about 20m</text>
+  <line x1="238" x2="238" y1="172" y2="322" stroke="#2B4766" stroke-width="2"/>
+  <text x="664" y="154" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">Time, with one prompt only</text>
+  <text x="838" y="203.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="end">Crux</text>
+  <path d="M854 180h36.7a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-36.7z" fill="#338ced"/>
+  <text x="906.7" y="203.0" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">3m 08s</text>
+  <text x="838" y="255.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="end">Claude Code</text>
+  <path d="M854 232h19.6a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-19.6z" fill="#e76624"/>
+  <text x="889.6" y="255.0" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">1m 49s</text>
+  <text x="838" y="307.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="end">Antigravity CLI</text>
+  <path d="M854 284h49.3a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-49.3z" fill="#00a888"/>
+  <text x="919.3" y="307.0" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">4m 06s</text>
+  <line x1="854" x2="854" y1="172" y2="322" stroke="#2B4766" stroke-width="2"/>
+  <text x="48" y="392" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">Cost, with planning and review</text>
+  <text x="222" y="441.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="end">Crux</text>
+  <path d="M238 418h130.7a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-130.7z" fill="#338ced"/>
+  <text x="384.7" y="441.0" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">$1.71</text>
+  <text x="222" y="493.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="end">Claude Code</text>
+  <path d="M238 470h226.0a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-226.0z" fill="#e76624"/>
+  <text x="480.0" y="493.0" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">about $2.92</text>
+  <text x="222" y="545.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="end">Antigravity CLI</text>
+  <text x="252" y="545.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="start">not shown by the tool</text>
+  <line x1="238" x2="238" y1="410" y2="560" stroke="#2B4766" stroke-width="2"/>
+  <text x="664" y="392" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">Cost, with one prompt only</text>
+  <text x="838" y="441.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="end">Crux</text>
+  <path d="M854 418h51.1a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-51.1z" fill="#338ced"/>
+  <text x="921.1" y="441.0" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">$0.70</text>
+  <text x="838" y="493.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="end">Claude Code</text>
+  <path d="M854 470h37.0a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-37.0z" fill="#e76624"/>
+  <text x="907.0" y="493.0" font-size="24" fill="#DEF0FE" font-weight="600" text-anchor="start">about $0.52</text>
+  <text x="838" y="545.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="end">Antigravity CLI</text>
+  <text x="868" y="545.0" font-size="22" fill="#A9BDD3" font-weight="400" text-anchor="start">not shown by the tool</text>
+  <line x1="854" x2="854" y1="410" y2="560" stroke="#2B4766" stroke-width="2"/>
+</svg>
