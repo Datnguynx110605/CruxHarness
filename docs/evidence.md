@@ -50,7 +50,7 @@ The scripted model **does what the hostile text says**, so only Crux's own rules
 
 ## Compared with other coding tools
 
-Three tools built the same two small Python command-line programs from the same prompts. We then scored each program with hidden checks that the tools never saw. **One run per tool and test, on 27 December 2026, by the maker of Crux.** Claude Code, one of the three, wrote the hidden checks and did the scoring.
+Three tools built the same two small Python command-line programs from the same prompts, word for word. We then scored each program with hidden checks that the tools never saw. **One run per tool and test, on 27 December 2026, by the maker of Crux.** Claude Code, one of the three, wrote the hidden checks and did the scoring.
 
 ```mermaid
 flowchart LR
@@ -66,6 +66,15 @@ flowchart LR
 <img src="../images/benchmark-score.svg" width="100%" alt="Score out of 100. With planning and review: Crux 99, Claude Code 98, Antigravity CLI 94. With one prompt only: Crux 85, Claude Code 100, Antigravity CLI 97.">
 
 <img src="../images/benchmark-time-cost.svg" width="100%" alt="Time and model cost, less is better. With planning and review: Crux 8m 08s and $1.71, Claude Code 9m 25s and about $2.92, Antigravity CLI about 20m and no cost shown. With one prompt only: Crux 3m 08s and $0.70, Claude Code 1m 49s and about $0.52, Antigravity CLI 4m 06s and no cost shown.">
+
+### What was the same, and what wasn't
+
+| Same for all three | Different |
+|---|---|
+| The prompt, word for word | **The models**, listed [below](#what-it-shows-and-what-it-doesnt) |
+| The Mac and the day | **The project file.** Crux started with a `CRUX.md` that listed the check commands and how to install in its sandbox. In Test 2 it also held a ready project setup. The other two started with an empty project |
+| A new project, with Python and `uv` | **The instructions.** Each tool had its own version of the planning and review rules. The Test 1 prompt told all three to ignore theirs |
+| The hidden checks, and the same planted bugs | **The answers.** In Test 2, Crux asked four questions about the design. The other two asked for one approval |
 
 ### Test 1: one prompt, no planning or review
 
@@ -94,7 +103,7 @@ With its [pipeline](models-and-pipeline.md#the-pipeline) on, Crux passed as many
 It doesn't show:
 
 - **Which tool is better in general.** One run each is too few, and small differences can be chance.
-- **The effect of the tool alone.** Each ran its own models: Crux used Claude Opus 5.5 and Sonnet 5.5, Claude Code used Opus 5.6 and Sonnet 5.6, and Antigravity CLI used Gemini Neon (High). Test 1 used only the Opus models and Gemini.
+- **The effect of the tool alone.** The setups differed, and each tool ran its own models: Crux used Claude Opus 5.5 and Sonnet 5.5, Claude Code used Opus 5.6 and Sonnet 5.6, and Antigravity CLI used Gemini Neon (High). Test 1 used only the Opus models and Gemini.
 - **Large or existing projects.** Both programs were small and new.
 - **That a program has no bugs.** After Test 2 we found that Crux's program can import a transaction twice when a file has a space before a quoted value. The hidden checks missed it. The other two programs handled that case.
 
@@ -105,7 +114,6 @@ It doesn't show:
 - Antigravity CLI's time may include waiting for permissions, because its log doesn't show that.
 - Antigravity CLI's failed check is about blank lines in a file, which its program refuses. The prompt didn't say what to do with them.
 - One check in Test 1 was corrected after the runs, because it refused a format that the prompt allowed.
-- All three had extra instructions installed: planning and review rules for Test 2, which the Test 1 prompt told them to ignore.
 - Versions: Crux 1.0.1 in both tests. In Test 2, Claude Code 2.1.358 and Antigravity CLI 1.6.4. All on an Apple M4 Mac.
 
 ## Check it yourself
