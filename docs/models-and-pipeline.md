@@ -78,7 +78,7 @@ done
 **Make them yours:**
 
 - **Keep them short.** The text goes with every call of its role, so you pay for it each time. The limit is 20,000 characters.
-- **Put project facts in `CRUX.md`**, such as commands and folder names. These files apply to all your projects.
+- **Put project facts in [`CRUX.md`](writing-crux-md.md)**, such as commands and folder names. These files apply to all your projects.
 - **Add a rule when the same mistake happens twice**, and delete rules that change nothing.
 - **Leave out what Crux already tells every model**, such as reading a file before changing it, fixing the cause, and committing only when you ask.
 - They can't approve an action, give a role a new tool or raise a limit.

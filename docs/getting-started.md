@@ -48,14 +48,17 @@ Use the standard library where possible.
 
 ## Checks
 
-- `uv run pytest -q`
-- `uvx ruff check .`
+- `.venv/bin/ruff check .`
+- `.venv/bin/pytest -q`
 ```
 
 - The heading must be exactly `## Checks`, with each command in backticks in a bullet.
+- Checks run in the sandbox, without internet. `uv run` fails there, so call the tools in `.venv/bin/`.
 - Checks run in the order of the list, so put a build before the tests that need it.
 - A pass that still holds isn't run again.
 - After a check fails twice, the model is told to try another approach. At the fourth failure without a pass in between, the request stops. A check that already failed before the first edit counts only after it has passed once.
+
+There is a [template](../templates/CRUX.md), and a guide to [writing a good `CRUX.md`](writing-crux-md.md).
 
 ## The results
 

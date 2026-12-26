@@ -128,6 +128,7 @@ Not proven yet: how often Crux finishes real work, long use with real models, an
 | Guide | What it answers |
 |---|---|
 | [Getting started](docs/getting-started.md) | How do I install it and make a first change? |
+| [Writing CRUX.md](docs/writing-crux-md.md) | What should Crux know about my project? With a template |
 | [Models and pipeline](docs/models-and-pipeline.md) | Which models can I use, and what does it cost? |
 | [Safety and privacy](docs/safety-and-privacy.md) | What can Crux do without asking, and where does my code go? |
 | [Evidence](docs/evidence.md) | What has been tested, and what hasn't? |
