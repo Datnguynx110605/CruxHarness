@@ -93,7 +93,7 @@ Switch with `/model` at any time. Crux comes without a model or a key: you conne
 
 <img src="images/pipeline.png" width="100%" alt="The pipeline menu, switched on: a model and an effort for planning, implementing and reviewing, review only at the end, one fix round">
 
-With `/pipeline`, one model plans, one implements and, if you like, one reviews. It costs more model calls.
+With `/pipeline`, one model plans, one implements and, if you like, one reviews. It costs more model calls. Start with our [example instructions](docs/models-and-pipeline.md#example-instructions) for each role.
 
 </td>
 </tr>
