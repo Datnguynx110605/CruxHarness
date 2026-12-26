@@ -93,7 +93,7 @@ Switch with `/model` at any time. Crux comes without a model or a key: you conne
 
 <img src="images/pipeline.png" width="100%" alt="The pipeline menu, switched on: a model and an effort for planning, implementing and reviewing, review only at the end, one fix round">
 
-With `/pipeline`, one model plans, one implements and, if you like, one reviews. It costs more model calls.
+With `/pipeline`, one model plans, one implements and, if you like, one reviews. It costs more model calls. Start with our [example instructions](docs/models-and-pipeline.md#example-instructions) for each role.
 
 </td>
 </tr>
@@ -132,6 +132,7 @@ Not proven yet: how often Crux finishes real work, long use with real models, an
 | Guide | What it answers |
 |---|---|
 | [Getting started](docs/getting-started.md) | How do I install it and make a first change? |
+| [Writing CRUX.md](docs/writing-crux-md.md) | What should Crux know about my project? With a template |
 | [Models and pipeline](docs/models-and-pipeline.md) | Which models can I use, and what does it cost? |
 | [Safety and privacy](docs/safety-and-privacy.md) | What can Crux do without asking, and where does my code go? |
 | [Evidence](docs/evidence.md) | What has been tested, and what hasn't? |

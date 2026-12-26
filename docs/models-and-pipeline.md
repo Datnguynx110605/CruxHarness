@@ -53,6 +53,45 @@ By default one model does everything. With `/pipeline` you choose a model and an
 
 The roles work one after the other, with more model calls and more cost. You choose how often the review runs and how many fix rounds there are.
 
+### Example instructions
+
+Each role reads its own file in `~/.crux/pipeline/`. The files start empty, and then the model uses its own judgement. These three are a starting point, in plain language and for any programming language. Change them to fit how you work.
+
+| File | What it adds |
+|---|---|
+| [planning.md](../pipeline/planning.md) | Deciding what happens to unusual input and failures, the smallest design, and what a plan must hold |
+| [implementing.md](../pipeline/implementing.md) | Simple code, errors that are handled, and tests that can really fail |
+| [reviewing.md](../pipeline/reviewing.md) | How to read a change, what counts as important, and how to write a finding |
+
+Open `/pipeline` once, so that Crux creates the files. Then run this in your terminal. It fills only files that are missing or empty, so it never replaces your own text:
+
+```bash
+mkdir -p ~/.crux/pipeline
+for role in planning implementing reviewing; do
+  file=~/.crux/pipeline/$role.md
+  [ -s "$file" ] || curl -fsSL "https://raw.githubusercontent.com/Datnguynx110605/CruxHarness/main/pipeline/$role.md" -o "$file"
+done
+```
+
+`/pipeline` then shows the length of each file. A change counts from your next request.
+
+**Make them yours:**
+
+- **Keep them short.** The text goes with every call of its role, so you pay for it each time. The limit is 20,000 characters.
+- **Put project facts in [`CRUX.md`](writing-crux-md.md)**, such as commands and folder names. These files apply to all your projects.
+- **Add a rule when the same mistake happens twice**, and delete rules that change nothing.
+- **Leave out what Crux already tells every model**, such as reading a file before changing it, fixing the cause, and committing only when you ask.
+- They can't approve an action, give a role a new tool or raise a limit.
+
+**What they are based on:** the mistakes we saw in [our comparison](evidence.md#compared-with-other-coding-tools), such as a space before a quoted value and tests with data that was already sorted, and these sources:
+
+- [Google's code review guide](https://google.github.io/eng-practices/review/reviewer/looking-for.html): what to look for, and asking whether a test would fail if the code broke
+- [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) and [OpenAI's Codex prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide): checks that can pass or fail, and the smallest complete change
+- [A study of models that check code against requirements](https://arxiv.org/abs/2508.12358): they often reject correct code, and in many cases more often when they must also explain and fix it. So the reviewer compares point by point and doesn't have to propose a fix
+- [A study of instruction files for coding agents](https://arxiv.org/abs/2602.11988): such files raised the cost by over 20% on average and didn't generally improve results. So these are short
+
+We haven't measured yet whether these three files improve Crux's results.
+
 ## Search by meaning
 
 Optional. Choose an embedding model with `/embedding`; without one, Crux searches by words.
